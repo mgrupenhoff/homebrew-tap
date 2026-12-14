@@ -17,13 +17,14 @@ cask "dpimanager" do
 
   app "DPIManager.app"
 
+  # The app is ad-hoc signed and not notarized, so Gatekeeper would block it
+  # on first launch. Installing from this tap is the trust decision.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DPIManager.app"]
+  end
+
   zap trash: [
     "~/Library/Preferences/com.munge.DPIManager.plist",
     "~/Library/Saved Application State/com.munge.DPIManager.savedState",
   ]
-
-  caveats <<~EOS
-    DPIManager is ad-hoc signed and not notarized. On first launch, macOS
-    blocks it: allow it under System Settings > Privacy & Security.
-  EOS
 end
