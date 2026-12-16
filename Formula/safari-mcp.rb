@@ -1,9 +1,9 @@
 class SafariMcp < Formula
   desc "Safari browser automation for AI agents via Model Context Protocol (fork build)"
   homepage "https://github.com/mgrupenhoff/safari-mcp"
-  url "https://github.com/mgrupenhoff/safari-mcp/releases/download/v2.25.0-mg.3/safari-mcp-2.25.0-mg.3.tgz"
-  version "2.25.0-mg.3"
-  sha256 "4370993a8b2097881926d47be81d0b6fa6be1614cfb8f04da01375bb6d538953"
+  url "https://github.com/mgrupenhoff/safari-mcp/releases/download/v2.25.0-mg.4/safari-mcp-2.25.0-mg.4.tgz"
+  version "2.25.0-mg.4"
+  sha256 "e374bb70590ae68e970eaaa50eb211ec7bf6a874b13d1cc5a397ea710e975b0a"
   license "MIT"
 
   livecheck do
