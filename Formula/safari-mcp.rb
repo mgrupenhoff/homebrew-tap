@@ -1,9 +1,9 @@
 class SafariMcp < Formula
   desc "Safari browser automation for AI agents via Model Context Protocol (fork build)"
   homepage "https://github.com/mgrupenhoff/safari-mcp"
-  url "https://github.com/mgrupenhoff/safari-mcp/releases/download/v2.25.0-mg.1/safari-mcp-2.25.0-mg.1.tgz"
-  version "2.25.0-mg.1"
-  sha256 "f7c1c689d384930a229196e751dc356b32d9d125f88d9e0b75849afd21000bd6"
+  url "https://github.com/mgrupenhoff/safari-mcp/releases/download/v2.25.0-mg.2/safari-mcp-2.25.0-mg.2.tgz"
+  version "2.25.0-mg.2"
+  sha256 "05367c76bcf0c06d7eda1ab4c3357cb3cf774bbe176f607d2135ac26301a4b5a"
   license "MIT"
 
   livecheck do
@@ -24,17 +24,19 @@ class SafariMcp < Formula
 
   def caveats
     <<~EOS
-      The service runs one shared HTTP daemon for every MCP client and requires a
-      bearer token. Create the token before starting it:
+      Without a service, point each MCP client at safari-mcp-attach. The first
+      client starts one shared daemon, later clients join it, and it exits after
+      5 idle minutes:
+        { "type": "stdio", "command": "safari-mcp-attach" }
+
+      Or run one shared HTTP daemon as a service. It requires a bearer token;
+      create it before starting the service:
         mkdir -p ~/.config && (umask 077; openssl rand -hex 32 > ~/.config/safari-mcp-token)
-        brew services start safari-mcp
+        brew services start mgrupenhoff/tap/safari-mcp
 
       Then point each client at it, for example:
         { "type": "http", "url": "http://127.0.0.1:9225/mcp",
           "headers": { "Authorization": "Bearer <token>" } }
-
-      Other settings, such as SAFARI_MCP_ALLOW_USER_TABS=1, go in
-      ~/.config/safari-mcp/env as KEY=VALUE lines; restart the service after editing it.
 
       The optional Safari extension installs with:
         brew install --cask mgrupenhoff/tap/safari-mcp-extension
