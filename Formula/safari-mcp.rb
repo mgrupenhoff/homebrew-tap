@@ -35,6 +35,9 @@ class SafariMcp < Formula
 
       Other settings, such as SAFARI_MCP_ALLOW_USER_TABS=1, go in
       ~/.config/safari-mcp/env as KEY=VALUE lines; restart the service after editing it.
+
+      The optional Safari extension installs with:
+        brew install --cask mgrupenhoff/tap/safari-mcp-extension
     EOS
   end
 
