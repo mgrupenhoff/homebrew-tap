@@ -1,15 +1,17 @@
 # mgrupenhoff/homebrew-tap
 
-Homebrew casks for my builds.
+Homebrew casks and formulae for my builds.
 
 ```sh
 brew tap mgrupenhoff/tap
 brew trust mgrupenhoff/tap   # Homebrew 7+ asks you to trust third-party taps
 brew install --cask mgrupenhoff/tap/dpimanager
+brew install mgrupenhoff/tap/safari-mcp
 ```
 
-| Cask | App |
+| Name | What |
 |---|---|
-| `dpimanager` | [DPIManager](https://github.com/mgrupenhoff/MacOS-DPIManager), a fork of [HasBrain/MacOS-DPIManager](https://github.com/HasBrain/MacOS-DPIManager) with unmerged fixes. Ad-hoc signed and not notarized. |
+| `dpimanager` (cask) | [DPIManager](https://github.com/mgrupenhoff/MacOS-DPIManager), a fork of [HasBrain/MacOS-DPIManager](https://github.com/HasBrain/MacOS-DPIManager) with unmerged fixes. Ad-hoc signed and not notarized. |
+| `safari-mcp` (formula) | [safari-mcp](https://github.com/mgrupenhoff/safari-mcp), a fork of [achiya-automation/safari-mcp](https://github.com/achiya-automation/safari-mcp) with unmerged changes, built from fork release tags (`v<upstream>-mg.<n>`). `brew services start safari-mcp` runs the shared HTTP daemon; see `brew info` for the token and settings file. Conflicts with `achiya-automation/tap/safari-mcp`. |
 
-Casks are updated automatically: a daily workflow checks each cask's latest release with `brew livecheck` and commits the new version and checksum. Run it right after a release with `gh workflow run autobump.yml -R mgrupenhoff/homebrew-tap`.
+Casks and formulae are updated automatically: a daily workflow checks each one's latest release with `brew livecheck` and commits the new version and checksum. Run it right after a release with `gh workflow run autobump.yml -R mgrupenhoff/homebrew-tap`.

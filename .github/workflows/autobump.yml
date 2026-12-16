@@ -1,5 +1,5 @@
-# Updates every cask in this tap to its latest release, as found by brew livecheck,
-# and pushes one commit per updated cask. Runs daily; run it by hand from the
+# Updates every cask and formula in this tap to its latest release, as found by
+# brew livecheck, and pushes one commit per update. Runs daily; run it by hand from the
 # Actions tab (or `gh workflow run autobump.yml`) right after a release.
 name: Autobump
 
@@ -30,14 +30,14 @@ jobs:
           ln -sfn "$GITHUB_WORKSPACE" "$tap_dir"
           brew trust "$TAP"
 
-      - name: Update outdated casks
+      - name: Update outdated casks and formulae
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           brew livecheck --tap "$TAP" --newer-only --json |
-            jq -r '.[] | select(.version.outdated) | "\(.cask) \(.version.latest)"' |
-            while read -r cask version; do
-              echo "Updating $cask to $version"
-              brew bump-cask-pr --write-only --commit --version "$version" "$TAP/$cask"
+            jq -r '.[] | select(.version.outdated) | "\(if .cask then "cask" else "formula" end) \(.cask // .formula) \(.version.latest)"' |
+            while read -r kind name version; do
+              echo "Updating $kind $name to $version"
+              brew "bump-$kind-pr" --write-only --commit --version "$version" "$TAP/$name"
             done
           git push
