@@ -1,6 +1,6 @@
 cask "dpimanager" do
-  version "1.1.0-mg.6"
-  sha256 "aac84d7737ee85dcdddf152a7e167eae779caec3715ebe9c6ee41bb211c76ebe"
+  version "1.1.0-mg.7"
+  sha256 "873b60cad32196449fc9b5d4c00904c15e9153d0ee199eb91737fc7c73498ee7"
 
   url "https://github.com/mgrupenhoff/MacOS-DPIManager/releases/download/v#{version}/DPIManager-v#{version}.zip"
   name "DPIManager"
