@@ -29,6 +29,9 @@ jobs:
           mkdir -p "$(dirname "$tap_dir")"
           ln -sfn "$GITHUB_WORKSPACE" "$tap_dir"
           brew trust "$TAP"
+          # actions/checkout doesn't set origin/HEAD, and bump-*-pr refuses a tap
+          # without a default branch.
+          git remote set-head origin "${{ github.event.repository.default_branch }}"
 
       - name: Update outdated casks and formulae
         run: |
