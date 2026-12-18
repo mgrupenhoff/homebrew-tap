@@ -23,7 +23,11 @@ cask "dpimanager" do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DPIManager.app"]
   end
 
+  # No `uninstall launchctl:`: Homebrew runs it on upgrades too, which would
+  # remove the display watcher's agent each time. The watcher removes its own
+  # plist when the app is deleted while it runs; zap covers the rest.
   zap trash: [
+    "~/Library/LaunchAgents/com.munge.DPIManager.watcher.plist",
     "~/Library/Preferences/com.munge.DPIManager.plist",
     "~/Library/Saved Application State/com.munge.DPIManager.savedState",
   ]
